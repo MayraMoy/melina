@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-title: "Agrandir", "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Noto Serif", Georgia, serif;
+  --font-sans: "Agrandir", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #484343;
+  --color-ink-black: #000000;
+  --color-ink-muted: #6b6565;
+  --color-crimson: #9e1b1b;
+  --color-crimson-dark: #7a1313;
+  --color-badge: #7c7773;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-paper);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes phone-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(12px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+  80% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes item-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes title-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.animate-phone-bounce {
+  animation: phone-bounce 3.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  transform-origin: top center;
+}
+
+.animate-item-reveal {
+  opacity: 0;
+  animation: item-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-title-reveal {
+  opacity: 0;
+  animation: title-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-phone-bounce {
+    animation: none;
+  }
+  .animate-item-reveal,
+  .animate-title-reveal {
+    opacity: 1;
+    clip-path: none;
+    animation: none;
+  }
+}
