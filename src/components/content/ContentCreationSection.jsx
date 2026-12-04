@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react'
 import { CONTENT_CREATION_DATA } from '../../constants/contentCreationData'
 import { useCarousel } from '../../hooks/useCarousel'
 import { useInView } from '../../hooks/useInView'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useSwipe } from '../../hooks/useSwipe'
 import { SectionBadge } from '../common/SectionBadge'
 import { AdStripCard } from './AdStripCard'
@@ -32,11 +33,13 @@ function getMobileSlideClasses(offset) {
  * Creación y edición de contenido y piezas section:
  * - Mobile (<640px): Coverflow center-focus carousel matching Proyectos Académicos.
  * - Tablet/Desktop (sm+): 4-tile Bento Grid interleaving Reels and carousels.
+ * Renders only the active viewport layout so video elements are never duplicated.
  */
 export function ContentCreationSection() {
   const { title, videos, adStrips } = CONTENT_CREATION_DATA
   const [unmutedId, setUnmutedId] = useState(null)
   const { ref, isInView } = useInView(0.1)
+  const isTabletOrDesktop = useMediaQuery('(min-width: 640px)')
 
   const interleavedItems = [
     { type: 'video', key: videos[0].id, data: videos[0] },
@@ -70,70 +73,70 @@ export function ContentCreationSection() {
           <SectionBadge label={title} />
         </div>
 
-        {/* Mobile (<640px): Coverflow carousel with peeking side cards */}
-        <div
-          {...swipeHandlers}
-          className={`sm:hidden relative grid items-center py-4 overflow-hidden touch-pan-y transition-all duration-700 ease-out ${
-            isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
-        >
-          {interleavedItems.map((item, idx) => {
-            const offset = getCoverflowOffset(
-              idx,
-              activeIndex,
-              interleavedItems.length
-            )
-            const isCenter = offset === 0
+        {!isTabletOrDesktop ? (
+          <div
+            {...swipeHandlers}
+            className={`relative grid items-center py-4 overflow-hidden touch-pan-y transition-all duration-700 ease-out ${
+              isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+          >
+            {interleavedItems.map((item, idx) => {
+              const offset = getCoverflowOffset(
+                idx,
+                activeIndex,
+                interleavedItems.length
+              )
+              const isCenter = offset === 0
 
-            return (
-              <div
-                key={item.key}
-                onClick={!isCenter ? () => goTo(idx) : undefined}
-                aria-hidden={!isCenter}
-                className={`col-start-1 row-start-1 w-full max-w-[74%] mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${getMobileSlideClasses(offset)}`}
-              >
-                <div className={!isCenter ? 'pointer-events-none' : ''}>
-                  {item.type === 'video' ? (
-                    <PhoneVideoCard
-                      video={item.data}
-                      isUnmuted={unmutedId === item.data.id}
-                      onToggleSound={() => handleToggleSound(item.data.id)}
-                    />
-                  ) : (
-                    <AdStripCard
-                      strip={item.data}
-                      intervalMs={item.intervalMs}
-                    />
-                  )}
+              return (
+                <div
+                  key={item.key}
+                  onClick={!isCenter ? () => goTo(idx) : undefined}
+                  aria-hidden={!isCenter}
+                  className={`col-start-1 row-start-1 w-full max-w-[74%] mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${getMobileSlideClasses(offset)}`}
+                >
+                  <div className={!isCenter ? 'pointer-events-none' : ''}>
+                    {item.type === 'video' ? (
+                      <PhoneVideoCard
+                        video={item.data}
+                        isUnmuted={unmutedId === item.data.id}
+                        onToggleSound={() => handleToggleSound(item.data.id)}
+                      />
+                    ) : (
+                      <AdStripCard
+                        strip={item.data}
+                        intervalMs={item.intervalMs}
+                      />
+                    )}
+                  </div>
                 </div>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Tablet & Desktop (sm+): 4-tile interleaved Bento Grid */}
-        <div
-          className={`hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch transition-all duration-700 ease-out ${
-            isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
-          style={{ transitionDelay: '120ms' }}
-        >
-          {videos.map((video, index) => (
-            <Fragment key={video.id}>
-              <PhoneVideoCard
-                video={video}
-                isUnmuted={unmutedId === video.id}
-                onToggleSound={() => handleToggleSound(video.id)}
-              />
-              {adStrips[index] && (
-                <AdStripCard
-                  strip={adStrips[index]}
-                  intervalMs={3200 + index * 600}
+              )
+            })}
+          </div>
+        ) : (
+          <div
+            className={`grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch transition-all duration-700 ease-out ${
+              isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+            style={{ transitionDelay: '120ms' }}
+          >
+            {videos.map((video, index) => (
+              <Fragment key={video.id}>
+                <PhoneVideoCard
+                  video={video}
+                  isUnmuted={unmutedId === video.id}
+                  onToggleSound={() => handleToggleSound(video.id)}
                 />
-              )}
-            </Fragment>
-          ))}
-        </div>
+                {adStrips[index] && (
+                  <AdStripCard
+                    strip={adStrips[index]}
+                    intervalMs={3200 + index * 600}
+                  />
+                )}
+              </Fragment>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

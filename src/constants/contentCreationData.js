@@ -6,7 +6,7 @@ import pieza5 from '../assets/piezas/5.png'
 import pieza6 from '../assets/piezas/6.png'
 import pieza7 from '../assets/piezas/7.png'
 import pieza8 from '../assets/piezas/8.png'
-import muestraVideo from '../assets/videos/muestra.mp4'
+import muestraVideo from '../assets/videos/muestra1.mp4'
 import muestra2Video from '../assets/videos/muestra2.mp4'
 
 export const CONTENT_CREATION_DATA = {

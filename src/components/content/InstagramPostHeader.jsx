@@ -1,4 +1,4 @@
-import melinaPhoto from '../../assets/melinafoto.jpg'
+import melinaPhoto from '../../assets/logos/logoInstagram.webp'
 
 /**
  * Minimal Instagram-style post header with avatar, handle, and menu dots.

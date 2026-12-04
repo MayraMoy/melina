@@ -6,6 +6,7 @@ import { InstagramPostHeader } from './InstagramPostHeader'
 /**
  * Instagram-style Reel post card:
  * Autoplays muted in loop immediately and lets visitors toggle sound on click.
+ * Avoids backdrop-blur overlays over the video to prevent GPU compositor blackouts.
  */
 export function PhoneVideoCard({ video, isUnmuted, onToggleSound }) {
   const videoRef = useRef(null)
@@ -31,6 +32,7 @@ export function PhoneVideoCard({ video, isUnmuted, onToggleSound }) {
           muted={!isUnmuted}
           loop
           playsInline
+          preload="auto"
           onClick={onToggleSound}
           className="h-full w-full object-cover cursor-pointer"
         />
@@ -38,7 +40,7 @@ export function PhoneVideoCard({ video, isUnmuted, onToggleSound }) {
         {/* Subtle Reel icon top-right */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-md bg-black/45 text-white backdrop-blur-xs"
+          className="pointer-events-none absolute top-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-md bg-black/55 text-white"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
             <path d="M8 5v14l11-7z" />
@@ -50,7 +52,7 @@ export function PhoneVideoCard({ video, isUnmuted, onToggleSound }) {
           type="button"
           onClick={onToggleSound}
           aria-label={isUnmuted ? `Silenciar ${video.title}` : `Activar sonido en ${video.title}`}
-          className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm border border-white/25 transition-colors hover:bg-crimson cursor-pointer"
+          className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white border border-white/25 transition-colors hover:bg-crimson cursor-pointer"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
             {isUnmuted ? (

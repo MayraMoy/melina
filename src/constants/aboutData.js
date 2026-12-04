@@ -1,4 +1,4 @@
-import melinaPhoto from '../assets/melinafoto.jpg'
+import melinaPhoto from '../assets/melinaAbout.webp'
 import adobeLogo from '../assets/logos/Adobe.svg.webp'
 import canvaLogo from '../assets/logos/Canva.png'
 import capcutLogo from '../assets/logos/capcut.png'
