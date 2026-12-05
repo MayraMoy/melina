@@ -55,12 +55,12 @@ export function AdStripCard({ strip, intervalMs = 3200 }) {
           {activeIndex + 1}/{strip.images.length}
         </span>
 
-        {/* Prev / Next buttons */}
+        {/* Prev / Next buttons (desktop hover only; mobile uses touch swipe) */}
         <button
           type="button"
           onClick={prev}
           aria-label="Imagen anterior"
-          className="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm opacity-80 sm:opacity-0 group-hover:opacity-100 transition-all hover:bg-crimson cursor-pointer"
+          className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-crimson cursor-pointer"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -71,7 +71,7 @@ export function AdStripCard({ strip, intervalMs = 3200 }) {
           type="button"
           onClick={next}
           aria-label="Siguiente imagen"
-          className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm opacity-80 sm:opacity-0 group-hover:opacity-100 transition-all hover:bg-crimson cursor-pointer"
+          className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-crimson cursor-pointer"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
