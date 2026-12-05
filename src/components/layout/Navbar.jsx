@@ -5,7 +5,7 @@ import { useNavbarScroll } from '../../hooks/useNavbarScroll'
 
 /**
  * Minimal pure-white top navigation bar with permanent soft separation shadow,
- * desktop links on sm+, and collapsible hamburger drawer on mobile.
+ * desktop links on lg+, and collapsible hamburger drawer on mobile/tablet (<1024px).
  */
 export function Navbar() {
   const isScrolled = useNavbarScroll(16)
@@ -21,23 +21,23 @@ export function Navbar() {
     >
       <nav
         aria-label="Navegación principal"
-        className="mx-auto flex h-14 sm:h-16 max-w-[1680px] items-center justify-between px-5 sm:px-10 lg:px-[14%]"
+        className="mx-auto flex h-14 sm:h-16 max-w-[1680px] items-center justify-between gap-4 px-5 sm:px-10 lg:px-[14%]"
       >
         <a
           href="#inicio"
           onClick={() => setMenuOpen(false)}
-          className="text-xs font-medium uppercase tracking-[0.2em] text-ink"
+          className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.2em] text-ink shrink-0"
         >
           {OWNER_PROFILE.shortName}
         </a>
 
-        {/* Desktop links */}
-        <ul className="hidden sm:flex items-center gap-8">
+        {/* Desktop links (lg+ so all 6 links always fit cleanly on one row) */}
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
           {NAV_LINKS.map((link) => (
             <li key={link.id}>
               <a
                 href={link.href}
-                className="group relative inline-block py-1 text-sm font-normal uppercase tracking-[0.14em] text-ink-black transition-colors duration-200 hover:text-crimson"
+                className="group relative inline-block whitespace-nowrap py-1 text-xs xl:text-sm font-normal uppercase tracking-[0.14em] text-ink-black transition-colors duration-200 hover:text-crimson"
               >
                 <span>{link.label}</span>
                 <span
@@ -49,13 +49,13 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Mobile hamburger button */}
+        {/* Mobile & tablet hamburger button */}
         <button
           type="button"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="sm:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/5 transition-colors cursor-pointer"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/5 transition-colors cursor-pointer shrink-0"
         >
           <svg
             viewBox="0 0 24 24"
@@ -82,9 +82,9 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile collapsible menu */}
+      {/* Mobile & tablet collapsible menu */}
       {menuOpen && (
-        <div className="sm:hidden border-t border-ink/10 bg-paper px-5 py-4 shadow-[0_8px_20px_-6px_rgba(72,67,67,0.12)]">
+        <div className="lg:hidden border-t border-ink/10 bg-paper px-5 sm:px-10 py-4 shadow-[0_8px_20px_-6px_rgba(72,67,67,0.12)]">
           <ul className="flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
               <li key={link.id}>

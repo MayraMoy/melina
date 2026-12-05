@@ -2,22 +2,29 @@ import { NAV_LINKS } from '../../constants/navigation'
 import { OWNER_PROFILE } from '../../constants/portfolioData'
 
 /**
- * Minimal editorial footer with quick section navigation and ownership.
+ * Clean editorial footer:
+ * - Mobile/Tablet: structured top identity bar + left-aligned 2-column navigation list.
+ * - Desktop (lg+): balanced single horizontal row.
  */
 export function Footer() {
   return (
-    <footer className="w-full bg-[#ffffff] border-t border-ink/10 py-8">
-      <div className="mx-auto max-w-[1680px] px-5 sm:px-10 lg:px-[14%] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
-        <p className="uppercase tracking-[0.16em] text-ink font-medium">
-          {OWNER_PROFILE.fullName}
-        </p>
+    <footer className="w-full bg-[#ffffff] border-t border-ink/10 py-8 sm:py-10">
+      <div className="mx-auto max-w-[1680px] px-6 sm:px-10 lg:px-[14%] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 text-xs text-ink-muted">
+        <div className="flex items-center justify-between border-b border-ink/10 pb-4 lg:border-none lg:pb-0">
+          <p className="whitespace-nowrap uppercase tracking-[0.16em] text-ink font-semibold">
+            {OWNER_PROFILE.fullName}
+          </p>
+          <p className="lg:hidden whitespace-nowrap text-ink-muted">
+            © {new Date().getFullYear()}
+          </p>
+        </div>
 
-        <ul className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:items-center gap-x-8 gap-y-2.5 lg:gap-7 text-left">
           {NAV_LINKS.map((link) => (
             <li key={link.id}>
               <a
                 href={link.href}
-                className="uppercase tracking-[0.12em] hover:text-crimson transition-colors"
+                className="inline-block whitespace-nowrap uppercase tracking-[0.14em] hover:text-crimson transition-colors"
               >
                 {link.label}
               </a>
@@ -25,7 +32,9 @@ export function Footer() {
           ))}
         </ul>
 
-        <p>© {new Date().getFullYear()}</p>
+        <p className="hidden lg:block whitespace-nowrap">
+          © {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   )
